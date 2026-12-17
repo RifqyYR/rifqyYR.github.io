@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portofolio mobile engineer</title>
+<meta name="claude:search" content="Portofolio mobile engineer Flutter dan Kotlin berisi studi kasus aplikasi AntekHub, siKATUTUi, dan BiteSense lengkap dengan screenshot asli, serta dua aplikasi Android native lainnya. Pengunjung membaca apa yang dibangun di tiap aplikasi, stack yang dipakai, dan link ke Play Store dan App Store. Tiap proyek tampil dalam pita penuh berwarna merek aplikasinya. Mirip halaman CV atau case study developer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#15171c,#eceef2);--mute:light-dark(#5b6170,#a3a9b6);--line:light-dark(#e3e5ea,#2a2e36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.06;letter-spacing:-.02em}
+h1{font-size:clamp(38px,6vw,64px);font-weight:800}
+h2{font-size:clamp(34px,4.6vw,52px);font-weight:800}
+h3{font-size:24px;font-weight:700}
+p{margin:0 0 14px}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+ul{margin:0;padding:0;list-style:none}
+.band{padding:clamp(40px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* intro */
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.role{font-size:20px;font-weight:600;margin:18px 0 22px}
+.top p{color:var(--mute);font-size:18px;max-width:46ch}
+.jump{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:26px;font-weight:600}
+.jump a{padding:10px 0}
+.fan{display:flex;justify-content:center;align-items:center}
+.fan img{width:34%;margin:0 -3%;border-radius:22px;box-shadow:0 24px 50px rgb(10 20 40/.22)}
+.fan img:nth-child(1){transform:rotate(-5deg) translateY(18px)}
+.fan img:nth-child(2){position:relative;z-index:2;width:38%}
+.fan img:nth-child(3){transform:rotate(5deg) translateY(18px)}
+
+/* project bands */
+.proj .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:center}
+.proj .meta{font-weight:600;opacity:.8;margin-bottom:14px}
+.proj .lead{font-size:20px;line-height:1.45;margin:16px 0 22px;font-weight:500}
+.proj li{padding:9px 0;border-top:1px solid var(--rule)}
+.proj li:last-child{border-bottom:1px solid var(--rule)}
+.stack{margin-top:20px;font-size:15px;opacity:.85}
+.store{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.store a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--btn);color:var(--btnink)}
+.store a:hover{filter:brightness(1.08)}
+.shots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:18px;align-items:start}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;aspect-ratio:9/17.5;object-fit:cover;object-position:top;border-radius:20px;box-shadow:0 20px 44px rgb(0 0 0/.25)}
+.shots figcaption{font-size:14px;margin-top:10px;opacity:.8}
+.shots figure:nth-child(2){margin-top:40px}
+
+.antek{background:#0a7cf5;color:#fff;--rule:rgb(255 255 255/.28);--btn:#fff;--btnink:#0a4fa8}
+.sika{background:#0b0a52;color:#fff;--rule:rgb(255 255 255/.2);--btn:#d7161b;--btnink:#fff}
+.sika .proj-r{order:-1}
+.bite{background:#fcc400;color:#141414;--rule:rgb(0 0 0/.18)}
+.sika h2 span{color:#ff5a5e}
+
+/* other work */
+.other h2{margin-bottom:10px}
+.other>.wrap>p{color:var(--mute);font-size:18px;max-width:60ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px);margin-top:40px}
+.two article{border-top:3px solid var(--ink);padding-top:20px}
+.two .sub{color:var(--mute);margin:8px 0 14px;font-weight:500}
+.two li{padding:7px 0 7px 18px;position:relative}
+.two li::before{content:"";position:absolute;left:0;top:17px;width:8px;height:2px;background:var(--ink)}
+.two .stack{color:var(--mute);opacity:1}
+
+/* toolkit */
+.kit{border-top:1px solid var(--line)}
+.kit dl{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);margin:32px 0 0}
+.kit dt,.kit dd{padding:16px 0;border-top:1px solid var(--line);margin:0}
+.kit dt{font-weight:700}
+.kit dd{color:var(--mute)}
+
+footer{background:var(--ink);color:var(--bg)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+footer p{font-size:18px;opacity:.8;max-width:44ch;margin-top:14px}
+footer dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 22px;margin:0}
+footer dt{font-weight:700}footer dd{margin:0;opacity:.85;overflow-wrap:anywhere}
+
+@media(max-width:900px){
+ .top,.proj .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}
+ .sika .proj-r{order:0}
+ .fan{max-width:520px;margin:0 auto}
+}
+@media(max-width:640px){
+ .two{grid-template-columns:minmax(0,1fr)}
+ .kit dl{grid-template-columns:minmax(0,1fr)}.kit dd{border-top:0;padding-top:0}
+ .shots{grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-right:-16px;padding-right:16px}
+ .shots figure{scroll-snap-align:start}
+ .shots figure:nth-child(2){margin-top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap top">
+  <div>
+   <h1>Muhammad Rifqy Yudhiestra Rachman</h1>
+   <div class="role">Mobile engineer · Flutter dan Android Kotlin</div>
+   <p>Saya membangun aplikasi mobile sampai ke tangan pengguna. Dua aplikasi buatan saya untuk Fakultas Teknik Universitas Hasanuddin sudah dipakai lewat Play Store dan App Store.</p>
+   <nav class="jump">
+    <a href="#antekhub">AntekHub</a>
+    <a href="#sikatutui">siKATUTUi</a>
+    <a href="#bitesense">BiteSense</a>
+    <a href="#lainnya">Proyek lain</a>
+    <a href="#kontak">Kontak</a>
+   </nav>
+  </div>
+  <div class="fan">
+   <img src="img/sikatutui-home.webp" alt="Beranda siKATUTUi berisi daftar laporan kerusakan terbaru">
+   <img src="img/antekhub-home.webp" alt="Beranda AntekHub dengan berita, kegiatan alumni, dan lowongan">
+   <img src="img/bitesense-detail.webp" alt="Detail produk di BiteSense dengan label Danger">
+  </div>
+ </div>
+</header>
+
+<section class="band proj antek" id="antekhub">
+ <div class="wrap">
+  <div>
+   <div class="meta">Flutter · Android dan iOS · v1.0.1</div>
+   <h2>AntekHub</h2>
+   <p class="lead">Aplikasi jejaring alumni Fakultas Teknik Universitas Hasanuddin: cari alumni di peta, ikuti kegiatan, dan temukan lowongan kerja.</p>
+   <ul>
+    <li>Peta sebaran alumni dengan penanda berkelompok per tempat kerja</li>
+    <li>Login dan registrasi dengan OTP, klaim data alumni, reset password, dan hapus akun sesuai aturan App Store</li>
+    <li>Berita, kegiatan alumni, lowongan, dan statistik alumni per program studi</li>
+    <li>Donasi lewat Midtrans, notifikasi push, deep link, serta bahasa Indonesia dan Inggris</li>
+   </ul>
+   <p class="stack">Clean Architecture per fitur, BLoC/Cubit, get_it, dartz, flutter_map, fl_chart, Firebase Cloud Messaging. Sekitar 270 file Dart.</p>
+   <div class="store">
+    <a href="https://play.google.com/store/apps/details?id=com.ftuh.antekhub&hl=en" target="_blank" rel="noopener">Google Play</a>
+    <a href="https://apps.apple.com/id/app/antekhub/id6798275008" target="_blank" rel="noopener">App Store</a>
+   </div>
+  </div>
+  <div class="shots">
+   <figure><img src="img/antekhub-welcome.webp" alt="Layar sambutan AntekHub"><figcaption>Sambutan</figcaption></figure>
+   <figure><img src="img/antekhub-map.webp" alt="Peta sebaran alumni di sekitar Makassar"><figcaption>Sebaran alumni</figcaption></figure>
+   <figure><img src="img/antekhub-home.webp" alt="Beranda AntekHub"><figcaption>Beranda</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band proj sika" id="sikatutui">
+ <div class="wrap">
+  <div>
+   <div class="meta">Flutter · Android · v1.1.0</div>
+   <h2>siKATUTUi</h2>
+   <p class="lead">Sistem pelaporan kerusakan aset dan inventaris Fakultas Teknik Universitas Hasanuddin, dari laporan masuk sampai perbaikan selesai.</p>
+   <ul>
+    <li>Empat peran dengan dashboard masing-masing: civitas akademik, teknisi, admin workshop, dan TPS3R</li>
+    <li>Alur tiket: lapor, tetapkan prioritas, tugaskan teknisi, catat progres</li>
+    <li>Lampiran foto dan video yang dikompres di perangkat sebelum diunggah</li>
+    <li>Rekap laporan sampah bulanan dan tahunan untuk unit TPS3R</li>
+   </ul>
+   <p class="stack">Arsitektur yang sama dengan AntekHub, ditambah image_picker, video_compress, unggah multipart, dan build rilis yang diobfuskasi. Sekitar 200 file Dart.</p>
+   <div class="store">
+    <a href="https://play.google.com/store/apps/details?id=com.sikatutui.inventory_report" target="_blank" rel="noopener">Google Play</a>
+   </div>
+  </div>
+  <div class="shots proj-r">
+   <figure><img src="img/sikatutui-welcome.webp" alt="Layar pilih jenis login siKATUTUi"><figcaption>Pilih peran saat masuk</figcaption></figure>
+   <figure><img src="img/sikatutui-home.webp" alt="Daftar laporan terbaru dengan nomor tiket"><figcaption>Laporan terbaru</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band proj bite" id="bitesense">
+ <div class="wrap">
+  <div>
+   <div class="meta">Kotlin · Android · proyek tim</div>
+   <h2>BiteSense</h2>
+   <p class="lead">Pindai produk makanan, lalu aplikasi memberi tahu apakah produk itu aman untuk kondisi kesehatan Anda.</p>
+   <ul>
+    <li>Profil kesehatan: alergi, intoleransi makanan, diabetes, hipertensi, dan kehamilan</li>
+    <li>Pindai produk dengan kamera atau QR code, hasilnya berlabel Safe atau Danger</li>
+    <li>Detail produk dengan tab deskripsi dan komposisi</li>
+    <li>Favorit tersimpan lokal di Room, riwayat pindaian, dan pembuatan QR produk</li>
+   </ul>
+   <p class="stack">MVVM dengan repository, Retrofit, Room, DataStore, CameraX, Navigation Component, ViewPager2.</p>
+  </div>
+  <div class="shots">
+   <figure><img src="img/bitesense-splash.webp" alt="Layar pembuka BiteSense"><figcaption>Layar pembuka</figcaption></figure>
+   <figure><img src="img/bitesense-detail.webp" alt="Detail produk susu dengan label Danger"><figcaption>Hasil pindai</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band other" id="lainnya">
+ <div class="wrap">
+  <h2>Proyek Android native lainnya</h2>
+  <p>Dua aplikasi untuk Perumda Parkir Makassar, ditulis penuh dengan Kotlin dan dipecah menjadi Dynamic Feature Modules.</p>
+  <div class="two">
+   <article>
+    <h3>Member Perumda Parkir</h3>
+    <div class="sub">Aplikasi pelanggan langganan parkir</div>
+    <ul>
+     <li>Registrasi bertahap dengan OTP</li>
+     <li>Reservasi parkir: pilih lokasi, tanggal, dan slot</li>
+     <li>Beli dan perpanjang paket member lewat Midtrans</li>
+     <li>Poin reward, data kendaraan, riwayat perjalanan</li>
+    </ul>
+    <p class="stack">MVVM, Koin per modul, Coroutines, Retrofit, CameraX. 9 modul fitur dinamis.</p>
+   </article>
+   <article>
+    <h3>Kolektor PLB</h3>
+    <div class="sub">Aplikasi internal petugas penagih setoran parkir</div>
+    <ul>
+     <li>Status setoran bulanan tiap juru parkir</li>
+     <li>Konfirmasi aksi dengan sidik jari</li>
+     <li>Setoran ke kasir secara tunai atau non-tunai, lengkap dengan kuitansi</li>
+     <li>Kalender setoran dan lupa password lewat OTP</li>
+    </ul>
+    <p class="stack">MVVM, Koin, Coroutines, Retrofit, androidx.biometric. 3 modul fitur dinamis.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band kit">
+ <div class="wrap">
+  <h2>Yang biasa saya pakai</h2>
+  <dl>
+   <dt>Flutter</dt><dd>Dart, flutter_bloc, Provider, get_it, dartz, Clean Architecture, lokalisasi ARB</dd>
+   <dt>Android native</dt><dd>Kotlin, MVVM, Koin, Coroutines, LiveData, Room, DataStore, Navigation, Dynamic Feature Modules</dd>
+   <dt>Jaringan</dt><dd>REST dengan http dan Retrofit, interceptor auth, penanganan sesi kedaluwarsa, unggah multipart</dd>
+   <dt>Fitur perangkat</dt><dd>Peta dan lokasi, CameraX, pemindai QR, kompresi foto dan video, biometrik</dd>
+   <dt>Layanan</dt><dd>Firebase Cloud Messaging, Midtrans, deep link</dd>
+   <dt>Rilis</dt><dd>Google Play Console, App Store Connect, signing dan obfuskasi build rilis</dd>
+  </dl>
+ </div>
+</section>
+
+<footer class="band" id="kontak">
+ <div class="wrap">
+  <div>
+   <h2>Kontak</h2>
+   <p>Terbuka untuk posisi Mobile Software Engineer, Flutter maupun Android native.</p>
+  </div>
+  <dl>
+   <dt>Email</dt><dd><a href="mailto:yudhiestrarifqy@gmail.com">yudhiestrarifqy@gmail.com</a></dd>
+   <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/rifqyyr/" target="_blank" rel="noopener">linkedin.com/in/rifqyyr</a></dd>
+   <dt>GitHub</dt><dd><a href="https://github.com/rifqyYR" target="_blank" rel="noopener">github.com/rifqyYR</a></dd>
+  </dl>
+ </div>
+</footer>
+
+</body>
+</html>
